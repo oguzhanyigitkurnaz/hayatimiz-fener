@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
@@ -1009,30 +1008,7 @@ export default function Home() {
         }
         .squad-link:hover { background: white; transform: translateY(-2px); }
 
-        .hero { max-width: 1240px; margin: auto; padding: 65px 24px 35px; position: relative; }
-        .hero::after {
-          content: '1907'; position: absolute; right: 7%; top: 5px;
-          font-family: 'Manrope', sans-serif; font-size: clamp(100px, 20vw, 240px);
-          font-weight: 900; color: rgba(255,255,255,.025); pointer-events: none;
-        }
-        .eyebrow { color: var(--yellow); font-size: 10px; font-weight: 900; letter-spacing: 2px; }
-        .hero h1 {
-          margin: 14px 0 10px; font-family: 'Manrope', sans-serif;
-          font-size: clamp(42px, 7vw, 76px); line-height: 1.04; letter-spacing: -4px; font-weight: 900;
-        }
-        .hero h1 span { color: var(--yellow); }
-        .hero p { color: #aab8ca; font-size: 15px; margin: 0; }
-        .hero-bottom { display: flex; align-items: center; gap: 34px; margin-top: 25px; }
-        .hero-stat strong {
-          display: block; font-family: 'Manrope', sans-serif;
-          font-size: 24px; font-weight: 900; color: var(--yellow);
-        }
-        .hero-stat small {
-          display: block; color: var(--muted); font-size: 9px; font-weight: 800;
-          letter-spacing: 1.4px; margin-top: 3px;
-        }
-
-        .main-container { max-width: 1240px; margin: auto; padding: 0 24px 60px; }
+        .main-container { max-width: 1240px; margin: auto; padding: 30px 24px 60px; }
         .content-panel {
           background: var(--panel); border: 1px solid var(--line);
           border-radius: 15px; padding: 25px; margin-bottom: 20px; min-width: 0;
@@ -1041,6 +1017,7 @@ export default function Home() {
           display: flex; align-items: center; justify-content: space-between;
           gap: 15px; margin-bottom: 22px;
         }
+        .eyebrow { color: var(--yellow); font-size: 10px; font-weight: 900; letter-spacing: 2px; }
         .panel-heading h2 {
           font-family: 'Manrope', sans-serif; font-size: 23px;
           font-weight: 900; letter-spacing: -.8px; margin: 7px 0 4px;
@@ -1346,11 +1323,7 @@ export default function Home() {
           .brand-name { font-size: 15px; }
           .crest { width: 38px; height: 38px; }
           .squad-link { padding: 9px 11px; font-size: 10px; }
-          .hero { padding: 45px 20px 28px; }
-          .hero h1 { letter-spacing: -2px; }
-          .hero p { font-size: 13px; }
-          .hero-bottom { gap: 23px; }
-          .main-container { padding: 0 14px 40px; }
+          .main-container { padding: 20px 14px 40px; }
           .content-panel { padding: 16px; }
           .panel-heading { align-items: flex-start; flex-direction: column; }
           .panel-heading h2 { font-size: 20px; }
@@ -1417,18 +1390,6 @@ export default function Home() {
           <a href="/kadro" className="squad-link">KADRO & TAKTİK ↗</a>
         </div>
       </header>
-
-      <section className="hero">
-        <div className="eyebrow">SARI LACİVERTİN BİRLEŞTİRDİĞİ HER YERDE</div>
-        <h1>Hayatımız <span>Fener.</span></h1>
-        <p>Fenerbahçe'nin tüm branşları, tek platformda.</p>
-
-        <div className="hero-bottom">
-          <div className="hero-stat"><strong>04</strong><small>BRANŞ</small></div>
-          <div className="hero-stat"><strong>1907</strong><small>RUHUMUZ</small></div>
-          <div className="hero-stat"><strong>∞</strong><small>SEVDAMIZ</small></div>
-        </div>
-      </section>
 
       <div className="main-container">
         {activeSport === 'home' ? (

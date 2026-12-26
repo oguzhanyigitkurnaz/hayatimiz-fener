@@ -947,11 +947,12 @@ export default function Home() {
         }
 
         .topbar {
-          height: 78px;
+          min-height: 78px;
           padding: 0 max(calc((100% - 1240px) / 2), 5%);
           display: flex;
           align-items: center;
           justify-content: space-between;
+          gap: 12px;
           border-bottom: 1px solid var(--line);
           background: rgba(7,20,38,.92);
           position: sticky;
@@ -959,7 +960,7 @@ export default function Home() {
           z-index: 20;
           backdrop-filter: blur(16px);
         }
-        .brand { display: flex; align-items: center; gap: 13px; text-decoration: none; color: var(--white); }
+        .brand { display: flex; align-items: center; gap: 13px; text-decoration: none; color: var(--white); flex-shrink: 0; }
         .crest {
           width: 43px; height: 43px; display: grid; place-items: center;
           border: 2px solid var(--yellow); border-radius: 50%;
@@ -968,7 +969,35 @@ export default function Home() {
         .brand-name { font-family: 'Manrope', sans-serif; font-weight: 900; font-size: 18px; letter-spacing: -.8px; }
         .brand-name span { color: var(--yellow); }
         .brand-sub { display: block; color: var(--muted); font-size: 9px; letter-spacing: 2px; margin-top: 2px; }
-        .topbar-right { display: flex; align-items: center; gap: 20px; }
+
+        .main-nav {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 4px;
+          margin-left: auto;
+          margin-right: 12px;
+          min-width: 0;
+        }
+        .main-nav button {
+          padding: 10px 9px;
+          border: 1px solid transparent;
+          border-radius: 7px;
+          background: transparent;
+          color: #aab8ca;
+          font-size: 10px;
+          font-weight: 900;
+          white-space: nowrap;
+          transition: .2s;
+        }
+        .main-nav button:hover,
+        .main-nav button.active {
+          color: var(--yellow);
+          background: rgba(255,212,71,.09);
+          border-color: rgba(255,212,71,.2);
+        }
+
+        .topbar-right { display: flex; align-items: center; gap: 20px; flex-shrink: 0; }
         .platform-label { color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: 1.5px; }
         .platform-label i {
           display: inline-block; width: 7px; height: 7px; background: #38d996;
@@ -1068,7 +1097,6 @@ export default function Home() {
         .score-draw { color: var(--yellow); }
         .score-loss { color: #ff7373; }
 
-        /* Ana sayfa haftalık fikstür */
         .home-weekly-section { margin-bottom: 20px; }
         .home-weekly-section .content-panel { margin-bottom: 20px; }
         .weekly-label {
@@ -1080,7 +1108,6 @@ export default function Home() {
           background: #38d996; box-shadow: 0 0 10px #38d996;
         }
 
-        /* Yaklaşan üç maç geri sayımı */
         .countdown-grid {
           display: grid;
           grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1115,7 +1142,6 @@ export default function Home() {
           border-radius: 10px; font-size: 12px;
         }
 
-        /* Daraltılmış puan durumu tabloları */
         .table-wrap {
           width: 100%; max-width: 820px; margin: 0 auto;
           overflow-x: auto; border: 1px solid var(--line); border-radius: 10px;
@@ -1284,9 +1310,39 @@ export default function Home() {
         }
         .footer strong { color: var(--yellow); }
 
-        @media (max-width: 760px) {
-          .topbar { height: 68px; padding: 0 17px; }
+        @media (max-width: 1100px) {
+          .topbar { padding-left: 20px; padding-right: 20px; }
+          .main-nav { gap: 2px; margin-right: 5px; }
+          .main-nav button { padding: 9px 6px; font-size: 9px; }
           .platform-label { display: none; }
+        }
+
+        @media (max-width: 760px) {
+          .topbar {
+            height: auto;
+            min-height: 68px;
+            flex-wrap: wrap;
+            padding: 10px 14px 7px;
+            gap: 8px;
+          }
+          .brand { order: 1; }
+          .topbar-right { order: 2; margin-left: auto; }
+          .main-nav {
+            order: 3;
+            width: 100%;
+            margin: 0;
+            padding: 7px 0 3px;
+            overflow-x: auto;
+            justify-content: flex-start;
+            scrollbar-width: none;
+          }
+          .main-nav::-webkit-scrollbar { display: none; }
+          .main-nav button {
+            flex-shrink: 0;
+            padding: 10px 11px;
+            font-size: 10px;
+          }
+          .topbar .platform-label { display: none; }
           .brand-name { font-size: 15px; }
           .crest { width: 38px; height: 38px; }
           .squad-link { padding: 9px 11px; font-size: 10px; }
@@ -1319,17 +1375,42 @@ export default function Home() {
         @media (max-width: 420px) {
           .trophy-grid { grid-template-columns: 1fr; }
           .sport-navigation { grid-template-columns: 1fr; }
+          .brand { gap: 8px; }
+          .brand-sub { font-size: 8px; letter-spacing: 1.5px; }
+          .squad-link { padding: 8px 9px; font-size: 9px; }
         }
       `}</style>
 
       <header className="topbar">
-        <a href="/" className="brand">
+        <a href="/" className="brand" onClick={event => {
+          event.preventDefault();
+          goToSport('home');
+        }}>
           <div className="crest">1907</div>
           <div>
             <div className="brand-name">HAYATIMIZ <span>FENER</span></div>
             <small className="brand-sub">TEK RENK • TEK YÜREK</small>
           </div>
         </a>
+
+        <nav className="main-nav">
+          <button
+            className={activeSport === 'home' ? 'active' : ''}
+            onClick={() => goToSport('home')}
+          >
+            ANA SAYFA
+          </button>
+
+          {sports.map(sport => (
+            <button
+              key={sport.id}
+              className={activeSport === sport.id ? 'active' : ''}
+              onClick={() => goToSport(sport.id)}
+            >
+              {sport.name.toLocaleUpperCase('tr-TR')}
+            </button>
+          ))}
+        </nav>
 
         <div className="topbar-right">
           <span className="platform-label"><i /> TARAFTAR PLATFORMU</span>
@@ -1352,7 +1433,6 @@ export default function Home() {
       <div className="main-container">
         {activeSport === 'home' ? (
           <>
-            {/* ANA SAYFA: HAFTANIN FİKSTÜRÜ */}
             <section className="content-panel home-weekly-section">
               <div className="panel-heading">
                 <div>
@@ -1378,7 +1458,6 @@ export default function Home() {
               )}
             </section>
 
-            {/* ANA SAYFA: YAKLAŞAN ÜÇ MAÇ */}
             <section className="content-panel">
               <div className="panel-heading">
                 <div>
@@ -1428,7 +1507,6 @@ export default function Home() {
               )}
             </section>
 
-            {/* ANA SAYFA: BRANŞLAR */}
             <div className="home-sport-grid">
               {sports.map(sport => (
                 <button
